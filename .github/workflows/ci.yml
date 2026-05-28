@@ -22,7 +22,7 @@ jobs:
       - name: Run tests with coverage
         run: pytest --cov=src --cov-report=xml --cov-report=html -v
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: |
@@ -40,7 +40,7 @@ jobs:
       - run: pip install bandit
       - name: Run Bandit SAST
         run: bandit -r src -f json -o bandit-report.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bandit-report
           path: bandit-report.json
@@ -56,7 +56,7 @@ jobs:
       - run: pip install pylint
       - name: Run Pylint
         run: pylint src --output-format=json > pylint-report.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pylint-report
           path: pylint-report.json
